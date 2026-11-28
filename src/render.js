@@ -12,13 +12,15 @@ export function renderers(site) {
   ].filter(Boolean);
   const buttons = (items) => (items.length ? `<p class="links">${items.map((l) => `<a class="${l.primary ? 'primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>` : '');
   const ranked = site.projects; // featured projects first
+  const live = (p) => p.links.some((l) => /^(live|play)/i.test(l.label));
+  const badge = (p) => (p.ai ? `<span class="badge">AI${live(p) ? ' · Live' : ''}</span>` : '');
   const serious = ranked.filter((p) => !p.fun); // the rest are the fun ones, kept in the Adventure Park
   const section = (title, body) => (body ? `<h3>${title}</h3>${body}` : '');
 
   function projectHTML(p, nav = true) {
     const shots = (p.images ?? []).map((im) => `<figure class="shot"><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Open the image full size"><img src="${esc(im.src)}" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}" loading="lazy" decoding="async" /></a><figcaption>${esc(im.caption)}</figcaption></figure>`).join('');
     return `<section class="case" id="case-${esc(p.id)}">
-      <small class="kicker">${p.featured ? 'Featured · ' : ''}${esc(p.category)} · ${esc(p.period)}</small>
+      <small class="kicker">${badge(p)}${p.featured ? 'Featured · ' : ''}${esc(p.category)} · ${esc(p.period)}</small>
       <h2>${esc(p.title)}</h2>
       <p class="lede">${esc(p.tagline)}</p>
       ${p.context ? `<p class="ctx">${esc(p.context)}</p>` : ''}
@@ -53,17 +55,17 @@ export function renderers(site) {
     </section>`;
   }
   function galleryHTML() {
-    const card = (p) => `<li><button data-project="${esc(p.id)}">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" width="${p.images[0].w}" height="${p.images[0].h}" alt="" loading="lazy" decoding="async" />` : ''}<b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${p.featured ? 'Featured · ' : ''}${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
+    const card = (p) => `<li><button data-project="${esc(p.id)}">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" width="${p.images[0].w}" height="${p.images[0].h}" alt="" loading="lazy" decoding="async" />` : ''}<b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${badge(p)}${p.featured ? 'Featured · ' : ''}${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
     return `<section id="sec-projects">
       <small class="kicker">Gallery</small>
       <h2>Projects</h2>
-      <p>${serious.length} serious projects, from my own startup to tools I built for founders. Pick one to read the case study. The fun ones are in the Adventure Park.</p>
+      <p>${serious.length} serious projects, from my own startup to tools I built for founders. Pick one to read the case study. “AI · Live” means a working AI prototype you can open right now. The fun ones are in the Adventure Park.</p>
       <ul class="cards">${serious.map(card).join('')}</ul>
     </section>`;
   }
   function sideHTML() { // the adventure park: every project that is not featured
     const side = ranked.filter((p) => p.fun).sort((a, b) => a.fun - b.fun);
-    const card = (p) => `<li><button data-project="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
+    const card = (p) => `<li><button data-project="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${badge(p)}${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
     return `<section id="sec-side">
       <small class="kicker">Adventure Park</small>
       <h2>Side projects</h2>

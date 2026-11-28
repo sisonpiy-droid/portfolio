@@ -45,6 +45,7 @@ export const skills = [
 export const projects = [
   {
     id: 'vc-pipeline',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     featured: true,
     title: 'VC Pipeline Intelligence',
     tagline: 'Which investors should a first-time founder contact this week, and what public evidence says so?',
@@ -74,6 +75,7 @@ export const projects = [
   },
   {
     id: 'aangan',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     featured: true,
     title: 'Aangan AI Front Desk',
     tagline: 'A voice agent answers every call, qualifies the lead and books the consultation.',
@@ -102,6 +104,7 @@ export const projects = [
   },
   {
     id: 'kargo',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     featured: true,
     title: 'Kargo Hiring Dashboard',
     tagline: 'CV screening that is fast, explainable and blind to names.',
@@ -177,6 +180,7 @@ export const projects = [
   },
   {
     id: 'jarvis',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     title: 'JARVIS',
     tagline: 'My personal AI chief of staff, running 24/7 for free.',
     category: 'AI agent · Personal ops',
@@ -194,6 +198,7 @@ export const projects = [
   },
   {
     id: 'muse',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     title: 'Muse',
     tagline: 'Create anyone. Talk to anyone. AI personalities that remember you.',
     category: 'Consumer AI product',
@@ -212,6 +217,7 @@ export const projects = [
   },
   {
     id: 'reel-match',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     fun: 3, // shows in the Adventure Park, in this order
     title: 'Reel Match',
     tagline: 'Two people, one QR code, one thing you will both watch.',
@@ -230,6 +236,7 @@ export const projects = [
   },
   {
     id: 'linkedin-bot',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     title: 'LinkedIn Draft Assistant',
     tagline: 'A note on Telegram becomes a sourced LinkedIn draft in your own voice.',
     category: 'AI workflow',
@@ -248,6 +255,7 @@ export const projects = [
   },
   {
     id: 'tripsync',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     fun: 4, // shows in the Adventure Park, in this order
     title: 'TripSync',
     tagline: 'Plan together. Decide together. Group trips without the endless group chat.',
@@ -291,6 +299,7 @@ export const projects = [
   },
   {
     id: 'sprinto-outreach',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     title: 'Sprinto Outreach',
     tagline: 'A seven-step cold-outreach pipeline where code decides and the model only reads and writes.',
     category: 'Sales automation · AI agent',
