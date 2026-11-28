@@ -131,6 +131,29 @@ export const projects = [
     links: [{ label: 'Code', url: 'https://github.com/sisonpiy-droid/kargo-hiring', primary: true }],
   },
   {
+    id: 'muse',
+    featured: true,
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
+    title: 'Muse',
+    tagline: 'Create anyone. Talk to anyone. AI personalities that remember you.',
+    category: 'Consumer AI product',
+    period: 'Sep – Oct 2026',
+    stat: '20 personalities that remember you',
+    problem: 'AI characters forget you between conversations. Muse is built around relationship continuity: personalities that remember.',
+    built: [
+      'Built from a product spec in phases: foundation, core experience, conversation and memory.',
+      'Twenty starter personalities, with memories that are ranked and recalled in later conversations.',
+      'Works with Gemini or Anthropic behind one provider interface.',
+      'A no-account solo mode that keeps everything in the browser, while the model key stays on the server.',
+    ],
+    result: ['Live on Vercel.', 'An end-to-end test plays out the spec’s most important scenario against the real model.', 'About 70 commits.'],
+    role: 'Built end to end by me with Claude Code as the coding assistant, from a product spec: the memory ranking and recall, the single provider interface for Gemini or Anthropic, and the no-account solo mode.',
+    stack: ['Next.js', 'Prisma', 'Postgres', 'Gemini or Anthropic', 'Vercel'],
+    images: [{ src: '/projects/muse.jpg', w: 800, h: 456, alt: 'The Muse start page: “Meet people who remember you”, with a name field and a Start button.', caption: 'The no-account start page of the live app.' }],
+    skills: ['PRDs', 'Next.js', 'Prisma / Postgres', 'Auth', 'LLM memory', 'Testing'],
+    links: [{ label: 'Live app', url: 'https://muse-2026.vercel.app', primary: true }],
+  },
+  {
     id: 'territory-desk',
     featured: true,
     title: 'Territory Desk',
@@ -197,28 +220,9 @@ export const projects = [
     links: [], // the repo is private
   },
   {
-    id: 'muse',
-    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
-    title: 'Muse',
-    tagline: 'Create anyone. Talk to anyone. AI personalities that remember you.',
-    category: 'Consumer AI product',
-    period: 'Sep – Oct 2026',
-    stat: '20 personalities that remember you',
-    problem: 'AI characters forget you between conversations. Muse is built around relationship continuity: personalities that remember.',
-    built: [
-      'Built from a product spec in phases: foundation, core experience, conversation and memory.',
-      'Twenty starter personalities, with memories that are ranked and recalled in later conversations.',
-      'Works with Gemini or Anthropic behind one provider interface.',
-      'A no-account solo mode that keeps everything in the browser, while the model key stays on the server.',
-    ],
-    result: ['Live on Vercel.', 'An end-to-end test plays out the spec’s most important scenario against the real model.', 'About 70 commits.'],
-    skills: ['PRDs', 'Next.js', 'Prisma / Postgres', 'Auth', 'LLM memory', 'Testing'],
-    links: [{ label: 'Live app', url: 'https://muse-2026.vercel.app' }],
-  },
-  {
     id: 'reel-match',
     ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
-    fun: 3, // shows in the Adventure Park, in this order
+    fun: 4, // shows in the Adventure Park, in this order
     title: 'Reel Match',
     tagline: 'Two people, one QR code, one thing you will both watch.',
     category: 'Consumer app',
@@ -256,7 +260,7 @@ export const projects = [
   {
     id: 'tripsync',
     ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
-    fun: 4, // shows in the Adventure Park, in this order
+    fun: 5, // shows in the Adventure Park, in this order
     title: 'TripSync',
     tagline: 'Plan together. Decide together. Group trips without the endless group chat.',
     category: 'Consumer web app',
@@ -276,7 +280,7 @@ export const projects = [
   {
     id: 'situationship-gpt',
     ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
-    fun: 5, // shows in the Adventure Park, in this order
+    fun: 3, // shows in the Adventure Park, in this order
     title: 'SituationshipGPT',
     tagline: 'The only AI that gives you mixed signals instead of tokens.',
     category: 'Consumer web app',
