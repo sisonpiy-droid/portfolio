@@ -38,7 +38,7 @@ export function closeSheet() {
 // What each button in the intro panel opens. Called once with the renderers from render.js.
 export function initSheet(r) {
   const targets = {
-    projects: () => openSheet(r.galleryHTML()),
+    projects: () => { lastTab = 'biz'; openSheet(r.galleryHTML()); },
     resume: () => openSheet(r.resumeHTML(), 'resume'),
     about: () => openSheet(r.resumeHTML(), 'resume', 'sec-about'),
     experience: () => openSheet(r.resumeHTML(), 'resume', 'sec-experience'),
@@ -46,6 +46,7 @@ export function initSheet(r) {
     skills: () => openSheet(r.resumeHTML(), 'resume', 'sec-skills'),
     contact: () => openSheet(r.resumeHTML(), 'resume', 'sec-contact'),
   };
+  let lastTab = 'biz';
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open]');
     if (btn) { targets[btn.dataset.open]?.(); return; }
@@ -53,10 +54,17 @@ export function initSheet(r) {
     if (e.target.closest('.x')) return void closeSheet();
     if (e.target.closest('[data-print]')) return void print();
     const byId = (id) => r.ranked.find((p) => p.id === id);
+    const tabBtn = e.target.closest('[data-ptab]');
+    if (tabBtn) { // Business / Fun tabs in the Projects sheet
+      lastTab = tabBtn.dataset.ptab;
+      sheet.querySelectorAll('[data-ptab]').forEach((b) => { const on = b === tabBtn; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      sheet.querySelectorAll('[data-ppane]').forEach((p) => (p.hidden = p.dataset.ppane !== lastTab));
+      return;
+    }
     const pick = e.target.closest('[data-project]'), next = e.target.closest('[data-next]');
-    if (pick) openSheet(r.projectHTML(byId(pick.dataset.project)));
+    if (pick) { lastTab = byId(pick.dataset.project)?.fun ? 'fun' : 'biz'; openSheet(r.projectHTML(byId(pick.dataset.project))); }
     else if (next) { const i = r.ranked.findIndex((p) => p.id === next.dataset.next); openSheet(r.projectHTML(r.ranked[(i + 1) % r.ranked.length])); }
-    else if (e.target.closest('[data-go]')) openSheet(r.galleryHTML());
+    else if (e.target.closest('[data-go]')) openSheet(r.galleryHTML(lastTab)); // back to the tab the project came from
   });
   // Escape works from anywhere, including while a link or button inside the sheet has focus
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeSheet(); });

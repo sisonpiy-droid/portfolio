@@ -54,13 +54,27 @@ export function renderers(site) {
       <div class="skillgrid">${site.skills.map((s, i) => `<div><em>${String(i + 1).padStart(2, '0')}</em><b>${esc(s.name)}</b><span>${esc(s.proof)}</span></div>`).join('')}</div>
     </section>`;
   }
-  function galleryHTML() {
+  const funList = () => ranked.filter((p) => p.fun).sort((a, b) => a.fun - b.fun);
+  function galleryHTML(tab = 'biz') {
     const card = (p) => `<li><button data-project="${esc(p.id)}">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" width="${p.images[0].w}" height="${p.images[0].h}" alt="" loading="lazy" decoding="async" />` : ''}<b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${badge(p)}${p.featured ? 'Featured · ' : ''}${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
+    const fun = funList();
+    const funCard = (p) => `<li><button data-project="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${badge(p)}${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
+    const on = tab === 'fun' ? 'fun' : 'biz';
     return `<section id="sec-projects">
       <small class="kicker">Gallery</small>
       <h2>Projects</h2>
-      <p>${serious.length} serious projects, from my own startup to tools I built for founders. Pick one to read the case study. “AI · Live” means a working AI prototype you can open right now. The fun ones are in the Adventure Park.</p>
-      <ul class="cards">${serious.map(card).join('')}</ul>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-ptab="biz" class="${on === 'biz' ? 'on' : ''}" aria-selected="${on === 'biz'}">Business projects (${serious.length})</button>
+        <button role="tab" data-ptab="fun" class="${on === 'fun' ? 'on' : ''}" aria-selected="${on === 'fun'}">Fun projects (${fun.length})</button>
+      </div>
+      <div data-ppane="biz" ${on === 'biz' ? '' : 'hidden'}>
+        <p>${serious.length} serious projects, from my own startup to tools I built for founders. Pick one to read the case study. “AI · Live” means a working AI prototype you can open right now.</p>
+        <ul class="cards">${serious.map(card).join('')}</ul>
+      </div>
+      <div data-ppane="fun" ${on === 'fun' ? '' : 'hidden'}>
+        <p>${fun.length} things I built for fun, for a case or to learn. They live in the Adventure Park in the drive too.</p>
+        <ul class="cards">${fun.map(funCard).join('')}</ul>
+      </div>
     </section>`;
   }
   function sideHTML() { // the adventure park: every project that is not featured

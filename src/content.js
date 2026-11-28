@@ -274,6 +274,26 @@ export const projects = [
     links: [],
   },
   {
+    id: 'situationship-gpt',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
+    fun: 5, // shows in the Adventure Park, in this order
+    title: 'SituationshipGPT',
+    tagline: 'The only AI that gives you mixed signals instead of tokens.',
+    category: 'Consumer web app',
+    period: 'Nov 2026',
+    stat: 'A deliberately awful chatbot that fully works',
+    problem: 'Every chatbot is eager to help. I wanted to see whether a bot written to be a dramatic Indian situationship could still be fun to talk to, and still behave.',
+    built: [
+      'A chat with Kiki, an AI who flirts, goes dry, overthinks and replies in six rotating moods. Each message is one fresh Gemini call with the last 16 turns, so she quotes you back and does not repeat herself.',
+      'The interface fights you on purpose: the Send button dodges the cursor twice, the label cycles, a typing indicator alternates between typing, deleting and overthinking, and the relationship status runs from Strangers to Divorced.',
+      'A Relationship Receipt and a Divorce Certificate you can download as images, with the red flags and an emotional damage meter.',
+      'Safety and reliability rules: a heavy-moment rule so she drops the act when a message is serious, a fallback model, a rate limit, and diagnostics that never expose the key. No database and no login; the chat lives in the browser tab.',
+    ],
+    result: ['Live now, with real Gemini replies.', 'Built to test personality and guardrails in one small product.'],
+    skills: ['Prompt design', 'Product personality', 'React', 'Vite', 'Gemini', 'Serverless functions'],
+    links: [{ label: 'Live app', url: 'https://situationshipgpt-ten.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/situationshipgpt' }],
+  },
+  {
     id: 'khata-bol',
     title: 'Khata Bol',
     tagline: 'Your shop’s accounts, just a conversation away: a voice-first udhaar ledger for kirana shopkeepers.',
