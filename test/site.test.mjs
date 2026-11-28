@@ -38,8 +38,8 @@ test('links: https only, and nothing private is published', () => {
 
 test('the CV button opens the live CV site', () => {
   assert.equal(profile.cv, 'https://piyushsisondia.cv');
-  assert.match(html, /<a href="https:\/\/piyushsisondia\.cv" target="_blank" rel="noopener">View CV<\/a>/);
-  assert.match(html, /id="start"[^>]*>Explore my village</);
+  assert.match(html, /<a href="https:\/\/piyushsisondia\.cv" target="_blank" rel="noopener">Skip to the CV<\/a>/);
+  assert.match(html, /id="start"[^>]*>Take a tour of my career →</);
 });
 
 test('metadata: title, description, canonical, Open Graph', () => {

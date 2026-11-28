@@ -5,9 +5,11 @@ export const profile = {
   name: 'Piyush Sisondia',
   title: "Founder's Office · Strategic Execution",
   location: 'Gurugram, India',
-  headline: "Founder's office operator. I turn strategy into execution.",
+  eyebrow: 'Builder by instinct. Operator by experience.',  // the small blue line above the headline
+  headline: 'I think like a founder. I execute like an operator.',
   photo: '/me.jpg',
-  intro: '3+ years in early-stage startups, venture investing and wealth advisory, plus a startup I founded. Drive through my village, or browse it like a CV.',
+  intro: 'I’ve built businesses, scaled them, evaluated them and built one that didn’t work out. Currently at MESA School of Business, getting better at figuring out what works, what doesn’t, and why.',
+  tagline: 'My career took a few interesting turns. So I built a village instead of a resume.',
   summary: 'Founder’s office and early-stage operator with 3+ years across startups, venture investing and wealth advisory. I have supported ₹50L+ capital discussions, secured ₹10L+ in allocations, scaled an investor network 9x, and founded LoyalTap, taking it from merchant interviews to a live pilot. Now at MESA School of Business, I also build the tools myself: you can drive past twelve of them here.',
   email: 'sisonpiy@gmail.com',
   linkedin: 'https://www.linkedin.com/in/piyush-sisondia',

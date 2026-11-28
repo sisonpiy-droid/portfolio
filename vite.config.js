@@ -54,8 +54,9 @@ const seo = {
       ['<b class="mono"></b>', `<b class="mono">${esc(profile.name[0])}</b>`],
       ['></h1>', `><span class="sr">${esc(profile.name)}: </span>${esc(profile.headline)}</h1>`],
       ['<p id="intro" class="i" style="--i:2"></p>', `<p id="intro" class="i" style="--i:2">${esc(profile.intro)}</p>`],
-      ['<p class="eyebrow i" style="--i:1"></p>', `<p class="eyebrow i" style="--i:1">${esc(profile.title)} · ${esc(profile.location)}</p>`],
-      ['<!-- cv -->', `<a href="${esc(profile.cv)}" target="_blank" rel="noopener">View CV</a>`],
+      ['<p class="eyebrow i" style="--i:1"></p>', `<p class="eyebrow i" style="--i:1">${esc(profile.eyebrow)}</p>`],
+      ['<p id="tagline" class="i" style="--i:2"></p>', `<p id="tagline" class="i" style="--i:2">${esc(profile.tagline)}</p>`],
+      ['<!-- cv -->', `<a href="${esc(profile.cv)}" target="_blank" rel="noopener">Skip to the CV</a>`],
       ['<p id="quick" class="quick i" style="--i:3"></p>', `<p id="quick" class="quick i" style="--i:3">${renderers(site).contacts().filter((l) => l.url !== profile.cv).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('<span aria-hidden="true">·</span>')}</p>`],
       // the CV the "Browse without driving" button opens, already in the page
       ['<section id="sheet" role="dialog" aria-modal="true" hidden></section>', `<section id="sheet" class="resume" role="dialog" aria-modal="true" hidden>${renderers(site).resumeHTML()}</section>`],
