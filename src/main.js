@@ -262,9 +262,9 @@ function nextTarget() {
 function tick(dt, now) {
   drive(dt);
   updateCamera(dt);
-  const adv = world.adventure; // the adventure park is a place too, but not one of the found-places
-  active = driving ? stops.find((s) => Math.hypot(P.x - s.x, P.z - s.z) < PLAZA_R + 0.4) ?? (Math.hypot(P.x - adv.x, P.z - adv.z) < adv.r ? adv : null) : null; // anywhere on the plaza counts
-  if (active && active !== adv) ui.markFound(active);
+  const spots = [world.adventure, world.museSpot]; // the adventure park and Muse are places too, but not found-places
+  active = driving ? stops.find((s) => Math.hypot(P.x - s.x, P.z - s.z) < PLAZA_R + 0.4) ?? spots.find((o) => Math.hypot(P.x - o.x, P.z - o.z) < o.r) ?? null : null; // anywhere on the plaza counts
+  if (active && !spots.includes(active)) ui.markFound(active);
   hitCool = Math.max(0, hitCool - dt);
   const ev = world.update(dt, now / 1000, P, active, focus);
   if (ev.broken) {

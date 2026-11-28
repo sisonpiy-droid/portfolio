@@ -1053,6 +1053,29 @@ export function createWorld(places, opts = {}) {
     for (const x of [-3.4, 3.4]) obstacles.push({ x: g.position.x + x, z: g.position.z, r: 0.5 });
     blocked.push({ cx: g.position.x, cz: g.position.z, r: 5 });
   }
+  { // Muse, in the car park: a booth with a few new friends, and "make new friends" painted on the tarmac
+    const mx = -39.4, mz = 48;
+    const g = new THREE.Group(); g.position.set(mx, 0, mz); scene.add(g);
+    add(new THREE.CylinderGeometry(1.3, 1.3, 2.2, 20), 0x7b5cff, 0, 1.1, 0, g);
+    add(new THREE.ConeGeometry(1.8, 1.4, 20), 0xff7aa8, 0, 2.9, 0, g);
+    add(new THREE.SphereGeometry(0.16, 8, 6), 0xffc233, 0, 3.75, 0, g);
+    const bd = new THREE.Group(); bd.position.set(1.9, 2.1, 0); bd.rotation.set(0, Math.PI / 2, 0); g.add(bd);
+    const sg = new THREE.Group(); sg.rotation.x = -0.5; bd.add(sg);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), new THREE.MeshBasicMaterial({ map: signTex('Muse', 'Create anyone. Talk to anyone.') }));
+    face.position.z = 0.08; sg.add(face);
+    box(4.8, 1.3, 0.12, 0x2b3550, 0, 0, 0, sg);
+    for (const [dx, dz, c] of [[2.6, -1.6, 0xff5a5f], [3.5, 0.2, 0x3fc1c9], [2.7, 1.9, 0x7bd957]]) { // three new friends waiting by the booth
+      add(new THREE.CylinderGeometry(0.28, 0.34, 0.95, 10), c, dx, 0.5, dz, g);
+      add(new THREE.SphereGeometry(0.26, 10, 8), 0xf2c9a0, dx, 1.2, dz, g);
+    }
+    obstacles.push({ x: mx, z: mz, r: 1.5 });
+    flat(new THREE.RingGeometry(4.1, 4.5, 40), new THREE.MeshBasicMaterial({ color: 0x7b5cff }), 0.09, mx + 1.4, mz);
+    const paint = new THREE.Mesh(new THREE.PlaneGeometry(15, 1.9), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(1536, 192, (c, w, h) => {
+      c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '800 128px Manrope, system-ui, sans-serif';
+      c.fillText('MAKE NEW FRIENDS', w / 2, 140);
+    }) }));
+    paint.rotation.x = -Math.PI / 2; paint.position.set(-26.5, 0.1, 49.3); scene.add(paint);
+  }
   { // water slide on the north shore, running into the pond
     const g = new THREE.Group(); g.position.set(PX + 3.5, 0, PZ - POND.r - 1.2); scene.add(g);
     for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) box(0.2, 4, 0.2, 0xf4f1ea, x, 2, z, g);
@@ -1097,7 +1120,8 @@ export function createWorld(places, opts = {}) {
     box(2.6, 0.12, 0.7, 0xffc233, x + 0.6, 0.55, PZ, scene).rotation.z = 0.08;
     box(0.5, 0.5, 0.7, 0x6f5233, x - 0.5, 0.4, PZ, scene);
   }
-  const adventure = { kind: 'adventure', label: 'Adventure Park', x: PX, z: PZ, r: POND.r + 5 };
+  const adventure = { kind: 'adventure', label: 'Adventure Park', x: PX, z: PZ, r: POND.r + 5 };
+  const museSpot = { kind: 'muse', label: 'Muse', x: -37.6, z: 48, r: 5 };
   const reedPts = [];
   for (let i = 0; i < 90; i++) { const a = rnd() * 6.3; if (Math.abs(wrapAngle(a - Math.PI)) < 0.5) continue; const r = POND.r + 0.1 + rnd() * 0.7; reedPts.push({ x: POND.x + Math.cos(a) * r, z: POND.z + Math.sin(a) * r }); } // none at the dock
 
@@ -1770,7 +1794,7 @@ export function createWorld(places, opts = {}) {
     scene, stops, obstacles, traffic, shapes, route,
     start: { x: 0, z: 24, h: Math.PI },
     park: { x: -28, z: 48, free: bayFree, total: 20, label: 'Car park' },
-    adventure,
+    adventure, museSpot,
     setNight: (on) => { night.on = on; },
     nightLevel: () => night.t,
     honk(P) { for (const w of walkers) if (Math.hypot(w.g.position.x - P.x, w.g.position.z - P.z) < 16) w.jump = 0.55; },
