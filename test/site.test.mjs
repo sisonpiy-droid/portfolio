@@ -36,9 +36,9 @@ test('links: https only, and nothing private is published', () => {
   assert.doesNotMatch(text, /\+91|\b\d{10}\b/, 'a phone number is in the content');
 });
 
-test('the CV button opens the live CV site', () => {
-  assert.equal(profile.cv, 'https://piyushsisondia.cv');
-  assert.match(html, /<a href="https:\/\/piyushsisondia\.cv" target="_blank" rel="noopener">Skip to the CV<\/a>/);
+test('the CV button opens the CV PDF', () => {
+  assert.equal(profile.cv, '/Piyush-Sisondia-CV.pdf');
+  assert.match(html, /<a href="\/Piyush-Sisondia-CV\.pdf" target="_blank" rel="noopener">Skip to the CV<\/a>/);
   assert.match(html, /id="start"[^>]*>Take a tour of my career →</);
 });
 

@@ -16,7 +16,7 @@ export const profile = {
   github: 'https://github.com/sisonpiy-droid',
   url: 'https://portfolio-piyush-mesa.vercel.app', // the site's own address: change it here when the custom domain is live
   elsewhere: ['https://piyushsisondia.cv'], // other pages about you, so search engines tie them together
-  cv: 'https://piyushsisondia.cv', // the CV button opens this page
+  cv: '/Piyush-Sisondia-CV.pdf', // the CV button opens this PDF (public/Piyush-Sisondia-CV.pdf)
   education: [
     { what: 'Postgraduate programme', where: 'MESA School of Business', when: 'Class of 2027' },
     { what: 'BBA, Marketing', where: 'Manipal Academy of Higher Education', when: '2019 – 2022', note: 'Grade 8.73 · Management Head of Conscendo, a national undergraduate fest (team of 12, judges and sponsors).' },

@@ -2,7 +2,7 @@
 
 A portfolio you can read in ten seconds or drive through. Live at **https://portfolio-piyush-mesa.vercel.app**.
 
-The page leads with a headline, **Explore my village** (the drivable 3D world, Three.js) and **View CV** (opens https://piyushsisondia.cv), plus shortcuts to Projects, Experience, Education, Skills and Contact. The village is optional: everything works without it.
+The page leads with a headline, **Explore my village** (the drivable 3D world, Three.js) and **Skip to the CV** (opens the PDF in `public/Piyush-Sisondia-CV.pdf`), plus shortcuts to Projects, Experience, Education, Skills and Contact. The village is optional: everything works without it.
 
 ## Run it
 
@@ -27,7 +27,7 @@ Everything on the site is in [`src/content.js`](src/content.js): profile, experi
 
 ## The CV
 
-**View CV** opens https://piyushsisondia.cv in a new tab. Change `cv` in `src/content.js` to point somewhere else. The all-in-one printable page (Projects, Experience and the other shortcuts) has a **Print or save as PDF** button.
+**Skip to the CV** opens `public/Piyush-Sisondia-CV.pdf` in a new tab. Replace that file to update the CV. Change `cv` in `src/content.js` to point somewhere else. The all-in-one printable page (Projects, Experience and the other shortcuts) has a **Print or save as PDF** button.
 
 ## Search, sharing and accessibility
 
