@@ -803,8 +803,9 @@ export function createWorld(places, opts = {}) {
   const bayFree = 20 - occupied.size;
 
   const bill = new THREE.Group();
-  bill.position.set(15, 0, 30);
-  for (const x of [-3.2, 3.2]) box(0.2, 3, 0.2, 0x56607a, x, 1.5, 0, bill);
+  const BX = -17, BZ = 17; // the name board stands on the grass beside the start of the drive
+  bill.position.set(BX, 0, BZ);
+  for (const x of [-5.2, 5.2]) box(0.3, 4.4, 0.3, 0x56607a, x, 2.2, 0, bill);
   const billFace = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 2.4), new THREE.MeshBasicMaterial({
     map: tex(1024, 300, (g, w, h) => {
       g.fillStyle = '#fff'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 40); g.fill();
@@ -816,15 +817,16 @@ export function createWorld(places, opts = {}) {
     }),
   }));
   const board = new THREE.Group(); // the board leans back so the overhead camera can read the name
-  board.position.set(0, 3.3, 0);
+  board.position.set(0, 4.6, 0);
+  board.scale.setScalar(1.6); // a big name, easy to read from the camera
   board.rotation.x = -0.55;
   billFace.position.set(0, 0, 0.12);
   board.add(billFace);
   box(8.6, 2.6, 0.2, 0x2b3550, 0, 0, 0, board);
   bill.add(board);
   scene.add(bill);
-  obstacles.push({ x: 15 - 3.2, z: 30, r: 0.6 }, { x: 15 + 3.2, z: 30, r: 0.6 }, { x: 15, z: 30, r: 0.6 });
-  blocked.push({ cx: 15, cz: 30, r: 7 });
+  obstacles.push({ x: BX - 5.2, z: BZ, r: 0.8 }, { x: BX + 5.2, z: BZ, r: 0.8 }, { x: BX, z: BZ, r: 0.8 });
+  blocked.push({ cx: BX, cz: BZ, r: 9 });
 
   const gate = at(entrance.S, 102);
   for (const side of [-1, 1]) { // the end of the road
