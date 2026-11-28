@@ -96,7 +96,7 @@ export const projects = [
     caveat: 'A real inbound call has not yet been run end to end; the pipeline is tested against sample transcripts.',
     images: [{ src: '/projects/aangan-architecture.webp', w: 1500, h: 1075, alt: 'Components map: caller, voice agent, backend, database, Gemini, rules, booking, CRM, Telegram, email and dashboard.', caption: 'Architecture: Gemini only reads the call, rules in code decide every lead.' }],
     skills: ['Process design', 'HubSpot', 'Voice AI', 'Gemini', 'Supabase', 'Webhooks'],
-    links: [{ label: 'Code', url: 'https://github.com/sisonpiy-droid/aangan-agent', primary: true }],
+    links: [{ label: 'Live app', url: 'https://aangan-agent-nu.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/aangan-agent' }],
   },
   {
     id: 'kargo',
