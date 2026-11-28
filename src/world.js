@@ -590,7 +590,6 @@ export function createWorld(places, opts = {}) {
   const sail = box(0.04, 1.3, 1.1, 0xffffff, 0, 1.3, -0.4, boat);
   scene.add(boat);
   const footpath = sampleCurve([[10, 14], [19, 27], [27, 36], [POND.x - POND.r - 1.5, POND.z - 1]], 2);
-  strip(footpath, 0, 1.8, 0.028, 0xe8dcb8);
   keepOut(footpath, 2.5);
 
   /* ---------- cars ---------- */

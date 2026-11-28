@@ -242,6 +242,7 @@ export const projects = [
   },
   {
     id: 'reel-match',
+    fun: 3, // shows in the Adventure Park, in this order
     title: 'Reel Match',
     tagline: 'Two people, one QR code, one thing you will both watch.',
     category: 'Consumer app',
@@ -276,24 +277,8 @@ export const projects = [
     links: [{ label: 'Code', url: 'https://github.com/sisonpiy-droid/mihir-ai-telegram' }],
   },
   {
-    id: 'presence',
-    title: 'Presence',
-    tagline: 'A conversation with someone you’ve lost, someone far away, or someone you’ve made up.',
-    category: 'AI product · MVP',
-    period: 'Sep 2026',
-    stat: 'MVP shipped to real testers',
-    problem: 'An experiment in emotionally meaningful AI conversation, shipped quickly to real testers.',
-    built: [
-      'A React app with a serverless proxy to Anthropic or Gemini, so the model key never reaches the browser.',
-      'A tester passcode and hourly rate limits.',
-      'Deploys to Vercel or Netlify from the same repo.',
-    ],
-    result: ['Shipped to testers as an MVP.'],
-    skills: ['React', 'Serverless', 'Claude / Gemini', 'Security basics'],
-    links: [], // the repo is private
-  },
-  {
     id: 'tripsync',
+    fun: 4, // shows in the Adventure Park, in this order
     title: 'TripSync',
     tagline: 'Plan together. Decide together. Group trips without the endless group chat.',
     category: 'Consumer web app',
@@ -361,6 +346,7 @@ export const projects = [
   },
   {
     id: 'soundscape',
+    fun: 2, // shows in the Adventure Park, in this order
     title: 'SoundScape',
     tagline: 'A 3D map of 6,291 music genres: hover a node and hear it.',
     category: 'Data visualisation · WebGL',
@@ -380,6 +366,7 @@ export const projects = [
   },
   {
     id: 'dalalrider',
+    fun: 1, // shows in the Adventure Park, in this order
     title: 'DalalRider',
     tagline: 'Motocross meets Dalal Street: ride live NSE and BSE stock charts as 2D physics tracks.',
     category: 'Browser game · Markets',
