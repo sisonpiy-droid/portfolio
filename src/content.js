@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Piyush Sisondia',
   title: "Founder's Office · Strategic Execution",
-  location: 'Gurugram, India',
+  location: 'Bengaluru, India',
   eyebrow: 'Builder by instinct. Operator by experience.',  // the small blue line above the headline
   headline: 'I think like a founder. I execute like an operator.',
   photo: '/me.jpg',
