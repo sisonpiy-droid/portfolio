@@ -146,14 +146,14 @@ function autopilot() { // aim at the next waypoint, slow down for bends and for 
 }
 function drive(dt) {
   const on = driving && !ui.blocking();
-  if (auto && held('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'KeyA', 'ArrowLeft', 'KeyD', 'ArrowRight', 'ShiftLeft', 'ShiftRight')) auto = null; // any input takes over
+  if (auto && held('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'KeyA', 'ArrowLeft', 'KeyD', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyB')) auto = null; // any input takes over
   const pilot = auto && on ? autopilot() : null;
   P.gas = pilot ? pilot.gas : on ? (held('KeyW', 'ArrowUp') ? 1 : 0) - (held('KeyS', 'ArrowDown') ? 1 : 0) : 0;
   const steerIn = pilot ? pilot.steer : on ? (held('KeyA', 'ArrowLeft') ? 1 : 0) - (held('KeyD', 'ArrowRight') ? 1 : 0) : 0;
   P.steer += (steerIn - P.steer) * smooth(10, dt);
 
   // boost: Shift adds thrust and a higher top speed until the tank runs dry
-  const wantBoost = on && held('ShiftLeft', 'ShiftRight') && !B.locked && P.speed > -1;
+  const wantBoost = on && held('ShiftLeft', 'ShiftRight', 'KeyB') && !B.locked && P.speed > -1;
   if (wantBoost) { B.meter -= dt / 2.8; if (B.meter <= 0) { B.meter = 0; B.locked = true; } }
   else { B.meter = Math.min(1, B.meter + dt / 7); if (B.locked && B.meter > 0.25) B.locked = false; }
   P.boost += ((wantBoost ? 1 : 0) - P.boost) * smooth(8, dt);
@@ -317,6 +317,8 @@ function loop(now) {
     adaptResolution(now);
     if (!ready && now > 1500) { // the world is drawing: unlock the Explore button
       ready = true;
+      world.warm(renderer, camera); // smoke and flame materials
+      bloom.strength = 0.01; composer.render(); // the glow pass, which the first boost would otherwise compile mid-drive
       document.body.classList.add('ready');
       $('#start').disabled = false;
       $('#loadtext').textContent = 'Ready. Enjoy the drive!';

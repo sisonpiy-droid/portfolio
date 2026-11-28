@@ -1809,6 +1809,13 @@ export function createWorld(places, opts = {}) {
     start: { x: 0, z: 24, h: Math.PI },
     park: { x: -28, z: 48, free: bayFree, total: 20, label: 'Car park' },
     adventure, museSpot, trainSpot,
+    // compile the hidden smoke and flame materials now, so the first boost or drift does not stall on shader compilation
+    warm(renderer, camera) {
+      const all = [...smokes, ...sparksTrail];
+      for (const p of all) p.m.visible = true;
+      renderer.compile(scene, camera);
+      for (const p of all) p.m.visible = false;
+    },
     setNight: (on) => { night.on = on; },
     nightLevel: () => night.t,
     honk(P) { for (const w of walkers) if (Math.hypot(w.g.position.x - P.x, w.g.position.z - P.z) < 16) w.jump = 0.55; },
