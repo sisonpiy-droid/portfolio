@@ -59,7 +59,7 @@ export function createUI({ site, world, actions }) {
   }
 
   /* ---------- places open in the shared content sheet (sheet.js) ---------- */
-  const openPlace = (s) => openSheet(placeHTML(s));
+  const openPlace = (s) => { if (s.url) { toast(`Opening ${s.label}`); window.open(s.url, '_blank', 'noopener'); } else openSheet(placeHTML(s)); };
 
   /* ---------- map (minimap + big map) ---------- */
   function drawMap(cv, { cx, cz, scale, P, target, big, rot }) {

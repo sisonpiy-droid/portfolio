@@ -39,7 +39,7 @@ const camera = new THREE.PerspectiveCamera(32, 1, 3, 900); // a nearer clip plan
 
 /* ---------- state ---------- */
 const site = { profile, projects, skills };
-const world = createWorld(places, { name: profile.name, shadowSize: Q.shadow });
+const world = createWorld(places, { name: profile.name, linkedin: profile.linkedin, shadowSize: Q.shadow });
 const stops = world.stops;
 // reflections for the car paint, glass and water come from a small studio environment
 world.setEnvironment(new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture);
@@ -262,7 +262,7 @@ function nextTarget() {
 function tick(dt, now) {
   drive(dt);
   updateCamera(dt);
-  const spots = [world.adventure, world.museSpot]; // the adventure park and Muse are places too, but not found-places
+  const spots = [world.adventure, world.museSpot, ...(world.trainSpot.url ? [world.trainSpot] : [])]; // the adventure park and Muse are places too, but not found-places
   active = driving ? stops.find((s) => Math.hypot(P.x - s.x, P.z - s.z) < PLAZA_R + 0.4) ?? spots.find((o) => Math.hypot(P.x - o.x, P.z - o.z) < o.r) ?? null : null; // anywhere on the plaza counts
   if (active && !spots.includes(active)) ui.markFound(active);
   hitCool = Math.max(0, hitCool - dt);

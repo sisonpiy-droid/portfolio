@@ -418,7 +418,10 @@ export function createWorld(places, opts = {}) {
     scene.add(g);
     return g;
   });
-  let trainU = 0.2;
+  let trainU = 0.5; // the train stands at the station by the end of the east road; its head is at z = 38
+  { let best = 1e9; for (let k = 0; k <= 800; k++) { const u = k / 800, d = Math.abs(rail.curve.getPointAt(u).z - 38); if (d < best) { best = d; trainU = u; } } }
+  // the railway is the edge of the drive: a continuous wall of circles keeps the car on this side of the line
+  for (let i = 0; i < rail.s.length; i += 2) { const q = rail.s[i].p; if (Math.hypot(q.x, q.z) < LIMIT + 14) obstacles.push({ x: q.x, z: q.z, r: 3 }); }
 
   /* ---------- fountain roundabout ---------- */
   add(new THREE.CylinderGeometry(6.6, 6.8, 0.45, 48), 0xe9e4d8, 0, 0.225, 0);
@@ -1076,6 +1079,15 @@ export function createWorld(places, opts = {}) {
     }) }));
     paint.rotation.x = -Math.PI / 2; paint.position.set(-26.5, 0.1, 49.3); scene.add(paint);
   }
+  { // the station: "All aboard" sign leaning back like the others
+    const g = new THREE.Group(); g.position.set(88, 0, 25.5); scene.add(g);
+    for (const x of [-2.4, 2.4]) box(0.2, 3, 0.2, 0x56607a, x, 1.5, 0, g);
+    const bd = new THREE.Group(); bd.position.set(0, 3.1, 0); bd.rotation.x = -0.55; g.add(bd);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.4), new THREE.MeshBasicMaterial({ map: signTex('All aboard', 'Next stop: LinkedIn') }));
+    face.position.z = 0.12; bd.add(face);
+    box(5.8, 1.6, 0.2, 0x2b3550, 0, 0, 0, bd);
+    for (const x of [-2.4, 2.4]) obstacles.push({ x: g.position.x + x, z: g.position.z, r: 0.5 });
+  }
   { // water slide on the north shore, running into the pond
     const g = new THREE.Group(); g.position.set(PX + 3.5, 0, PZ - POND.r - 1.2); scene.add(g);
     for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) box(0.2, 4, 0.2, 0xf4f1ea, x, 2, z, g);
@@ -1121,7 +1133,8 @@ export function createWorld(places, opts = {}) {
     box(0.5, 0.5, 0.7, 0x6f5233, x - 0.5, 0.4, PZ, scene);
   }
   const adventure = { kind: 'adventure', label: 'Adventure Park', x: PX, z: PZ, r: POND.r + 5 };
-  const museSpot = { kind: 'muse', label: 'Muse', x: -37.6, z: 48, r: 5 };
+  const museSpot = { kind: 'muse', label: 'Muse', x: -37.6, z: 48, r: 5 };
+  const trainSpot = { kind: 'link', label: 'LinkedIn', url: opts.linkedin, x: 88.4, z: 17, r: 7 }; // drive up to the train and it takes you to LinkedIn
   const reedPts = [];
   for (let i = 0; i < 90; i++) { const a = rnd() * 6.3; if (Math.abs(wrapAngle(a - Math.PI)) < 0.5) continue; const r = POND.r + 0.1 + rnd() * 0.7; reedPts.push({ x: POND.x + Math.cos(a) * r, z: POND.z + Math.sin(a) * r }); } // none at the dock
 
@@ -1665,8 +1678,7 @@ export function createWorld(places, opts = {}) {
       carVisuals(c, c.v, c.steer, dt);
     }
 
-    // the train loops along its track
-    trainU = (trainU + (14 * dt) / rail.len) % 1;
+    // the train stands at the station
     train.forEach((g, i) => {
       const u = (trainU - (i * 9.8) / rail.len + 1) % 1, p = rail.curve.getPointAt(u), t = rail.curve.getTangentAt(u);
       g.position.set(p.x, 0, p.z);
@@ -1794,7 +1806,7 @@ export function createWorld(places, opts = {}) {
     scene, stops, obstacles, traffic, shapes, route,
     start: { x: 0, z: 24, h: Math.PI },
     park: { x: -28, z: 48, free: bayFree, total: 20, label: 'Car park' },
-    adventure, museSpot,
+    adventure, museSpot, trainSpot,
     setNight: (on) => { night.on = on; },
     nightLevel: () => night.t,
     honk(P) { for (const w of walkers) if (Math.hypot(w.g.position.x - P.x, w.g.position.z - P.z) < 16) w.jump = 0.55; },
