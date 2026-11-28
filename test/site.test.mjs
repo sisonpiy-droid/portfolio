@@ -38,7 +38,7 @@ test('links: https only, and nothing private is published', () => {
 
 test('the CV button opens the live CV site', () => {
   assert.equal(profile.cv, 'https://piyushsisondia.cv');
-  assert.match(html, /<a class="btn" href="https:\/\/piyushsisondia\.cv" target="_blank" rel="noopener">View CV<\/a>/);
+  assert.match(html, /<a href="https:\/\/piyushsisondia\.cv" target="_blank" rel="noopener">View CV<\/a>/);
   assert.match(html, /id="start"[^>]*>Explore my village</);
 });
 

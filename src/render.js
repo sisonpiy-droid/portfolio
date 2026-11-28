@@ -60,6 +60,16 @@ export function renderers(site) {
       <ul class="cards">${ranked.map(card).join('')}</ul>
     </section>`;
   }
+  function sideHTML() { // the adventure park: every project that is not featured
+    const side = ranked.filter((p) => !p.featured);
+    const card = (p) => `<li><button data-project="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.tagline)}</span>${p.stat ? `<strong>${esc(p.stat)}</strong>` : ''}<em>${esc(p.category)} · ${esc(p.period)}</em></button></li>`;
+    return `<section id="sec-side">
+      <small class="kicker">Adventure Park</small>
+      <h2>Side projects</h2>
+      <p>${side.length} things I built for fun, for a case or to learn. Pick a ride to read about it.</p>
+      <ul class="cards">${side.map(card).join('')}</ul>
+    </section>`;
+  }
   function contactHTML() {
     const c = contacts();
     return `<section id="sec-contact">
@@ -74,5 +84,5 @@ export function renderers(site) {
     + aboutHTML() + skillsHTML()
     + `<section id="sec-work"><small class="kicker">Selected work</small><h2>Projects</h2><p>${ranked.length} projects. The first three are the ones I would start with.</p></section>`
     + ranked.map((p) => projectHTML(p, false)).join('') + contactHTML();
-  return { contacts, projectHTML, aboutHTML, skillsHTML, galleryHTML, contactHTML, resumeHTML, ranked };
+  return { contacts, projectHTML, aboutHTML, skillsHTML, galleryHTML, sideHTML, contactHTML, resumeHTML, ranked };
 }

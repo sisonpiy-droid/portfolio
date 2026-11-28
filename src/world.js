@@ -337,6 +337,10 @@ export function createWorld(places, opts = {}) {
   const entrance = road([[0, RB_R - 1], [0, 36], [5, 58], [5, 84], [-3, 106], [-3, 150]], { kind: 'entrance', ang: Math.PI / 2 });
   const east = road([[11.5, 7], [30, 16], [52, 12], [75, 16], [86, 18]], { kind: 'east', ang: Math.atan2(7, 11.5), dashTo: 70, walks: false });
   blocked.push({ cx: 0, cz: 0, r: 16 });
+  // a road off the east road to the adventure park, ending in a turning circle (no traffic: it has no heading)
+  road([[27, 14.6], [26.8, 26], [26, 36], [22.5, 43.5]], { kind: 'spur', zebra: false, walks: false, dashFrom: 6 });
+  flat(new THREE.CircleGeometry(4.6, 28), asphaltMat, ROAD_Y + 0.004, 22.5, 45.2);
+  blocked.push({ cx: 22.5, cz: 45.2, r: 7 });
 
   instanced(new THREE.BoxGeometry(0.22, 0.02, 1.5), dashes, 0xffffff);
   instanced(new THREE.BoxGeometry(0.55, 0.02, 3), zebraW, 0xffffff);
@@ -809,9 +813,13 @@ export function createWorld(places, opts = {}) {
       g.fillText('PORTFOLIO', w / 2, 232);
     }),
   }));
-  billFace.position.set(0, 3.3, 0.12);
-  bill.add(billFace);
-  box(8.6, 2.6, 0.2, 0x2b3550, 0, 3.3, 0, bill);
+  const board = new THREE.Group(); // the board leans back so the overhead camera can read the name
+  board.position.set(0, 3.3, 0);
+  board.rotation.x = -0.55;
+  billFace.position.set(0, 0, 0.12);
+  board.add(billFace);
+  box(8.6, 2.6, 0.2, 0x2b3550, 0, 0, 0, board);
+  bill.add(board);
   scene.add(bill);
   obstacles.push({ x: 15 - 3.2, z: 30, r: 0.6 }, { x: 15 + 3.2, z: 30, r: 0.6 }, { x: 15, z: 30, r: 0.6 });
   blocked.push({ cx: 15, cz: 30, r: 7 });
@@ -948,7 +956,7 @@ export function createWorld(places, opts = {}) {
   })();
   const arrows = [], stopLines = [], manholes = [];
   for (const a of arms) {
-    if (a.kind === 'east') continue;
+    if (a.kind === 'east' || a.kind === 'spur') continue;
     const q = at(a.S, 15), line = at(a.S, 9.9);
     arrows.push({ x: q.p.x - q.n.x * 1.6, z: q.p.z - q.n.z * 1.6, yaw: yawOf(q) }); // inbound, pointing at the roundabout
     arrows.push({ x: q.p.x + q.n.x * 1.6, z: q.p.z + q.n.z * 1.6, yaw: yawOf(q) + Math.PI }); // outbound
@@ -1013,6 +1021,84 @@ export function createWorld(places, opts = {}) {
     scene.add(g);
     return { g, r: 2.4 + i * 1.3, th: i * 1.7, v: (i % 2 ? -1 : 1) * (0.18 + i * 0.03), ph: i * 2 };
   });
+  /* ---------- adventure park: the pond becomes a water park, and it holds the side projects ---------- */
+  const spinners = [], bobbers = [], cabs = [];
+  const PX = POND.x, PZ = POND.z;
+  const bright = [0xff5a5f, 0xffc233, 0x3fc1c9, 0x7bd957, 0xb36bff, 0xff8c42];
+  { // welcome sign, leaning back so it reads from the overhead camera
+    const g = new THREE.Group(); g.position.set(PX - POND.r - 6, 0, PZ + 10); g.rotation.y = 0.5; scene.add(g);
+    for (const x of [-2.5, 2.5]) box(0.2, 2.4, 0.2, 0x56607a, x, 1.2, 0, g);
+    const bd = new THREE.Group(); bd.position.set(0, 2.6, 0); bd.rotation.x = -0.55; g.add(bd);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ map: signTex('Adventure Park', 'Side projects') }));
+    face.position.z = 0.12; bd.add(face);
+    box(6.2, 1.7, 0.2, 0x2b3550, 0, 0, 0, bd);
+    for (const x of [-2.5, 2.5]) obstacles.push({ x: g.position.x + x * Math.cos(g.rotation.y), z: g.position.z - x * Math.sin(g.rotation.y), r: 0.6 });
+    for (let i = 0; i < 4; i++) { // flags along the sign
+      const f = box(0.06, 1.6, 0.06, 0xffffff, -3.4 + i * 2.27, 0.8, 0.9, g); f.position.y = 0.8;
+      box(0.7, 0.4, 0.04, bright[i], -3.4 + i * 2.27 + 0.38, 1.45, 0.9, g);
+    }
+  }
+  { // "fun this way" where the park road leaves the east road
+    const g = new THREE.Group(); g.position.set(21.5, 0, 21); scene.add(g);
+    for (const x of [-3.4, 3.4]) box(0.22, 3.6, 0.22, 0x56607a, x, 1.8, 0, g);
+    const bd = new THREE.Group(); bd.position.set(0, 4, 0); bd.rotation.x = -0.55; g.add(bd);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(8, 4), new THREE.MeshBasicMaterial({ map: tex(512, 256, (c, w, h) => {
+      c.fillStyle = '#ffc233'; c.beginPath(); c.roundRect(4, 4, w - 8, h - 8, 30); c.fill();
+      c.strokeStyle = '#1b3263'; c.lineWidth = 8; c.stroke();
+      c.textAlign = 'center'; c.fillStyle = '#1b3263'; c.font = '800 76px Manrope, system-ui, sans-serif';
+      c.fillText('FUN', w / 2, 92); c.fillText('THIS WAY', w / 2, 168);
+      c.beginPath(); c.moveTo(w / 2 - 34, 192); c.lineTo(w / 2 + 34, 192); c.lineTo(w / 2, 238); c.closePath(); c.fill(); // arrow down the road
+    }) }));
+    face.position.z = 0.1; bd.add(face);
+    box(8.3, 4.3, 0.16, 0x2b3550, 0, 0, 0, bd);
+    for (const x of [-3.4, 3.4]) obstacles.push({ x: g.position.x + x, z: g.position.z, r: 0.5 });
+    blocked.push({ cx: g.position.x, cz: g.position.z, r: 5 });
+  }
+  { // water slide on the north shore, running into the pond
+    const g = new THREE.Group(); g.position.set(PX + 3.5, 0, PZ - POND.r - 1.2); scene.add(g);
+    for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) box(0.2, 4, 0.2, 0xf4f1ea, x, 2, z, g);
+    box(2, 0.2, 2, 0xff5a5f, 0, 4.1, 0, g);
+    box(0.1, 0.9, 2, 0xffffff, -1, 4.6, 0, g); box(0.1, 0.9, 2, 0xffffff, 1, 4.6, 0, g);
+    const sl = box(1.3, 0.25, 7.4, 0x3fc1c9, 0, 2.15, 4.3, g); sl.rotation.x = 0.55;
+    for (const sx of [-0.7, 0.7]) { const r = box(0.12, 0.35, 7.4, 0xffc233, sx, 2.3, 4.3, g); r.rotation.x = 0.55; }
+    for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) obstacles.push({ x: g.position.x + x, z: g.position.z + z, r: 0.5 });
+  }
+  { // ferris wheel on the south-east shore
+    const g = new THREE.Group(); g.position.set(PX + 7.5, 0, PZ + 10.5); scene.add(g);
+    for (const x of [-2.4, 2.4]) { const l = box(0.28, 6.4, 0.28, 0xf4f1ea, x, 3.1, 0, g); l.rotation.z = x > 0 ? 0.28 : -0.28; }
+    const hub = new THREE.Group(); hub.position.set(0, 5.6, 0.45); g.add(hub);
+    add(new THREE.TorusGeometry(3.7, 0.1, 6, 40), 0xff5a5f, 0, 0, 0, hub);
+    add(new THREE.TorusGeometry(1.1, 0.1, 6, 24), 0xffc233, 0, 0, 0, hub);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const sp = box(0.07, 3.7, 0.07, 0xf4f1ea, Math.cos(a) * 1.85, Math.sin(a) * 1.85, 0, hub); sp.rotation.z = a - Math.PI / 2;
+      const cab = new THREE.Group(); cab.position.set(Math.cos(a) * 3.7, Math.sin(a) * 3.7, 0); cab.userData.a = a; hub.add(cab);
+      box(0.7, 0.55, 0.6, bright[i % bright.length], 0, -0.4, 0, cab);
+      cabs.push(cab);
+    }
+    spinners.push(hub);
+    for (const x of [-2.4, 2.4]) obstacles.push({ x: g.position.x + x, z: g.position.z, r: 0.9 });
+  }
+  { // striped tent
+    const g = new THREE.Group(); g.position.set(PX - 5.5, 0, PZ + 12.5); scene.add(g);
+    add(new THREE.CylinderGeometry(2.1, 2.1, 1.7, 16), 0xf5f1e6, 0, 0.85, 0, g);
+    add(new THREE.ConeGeometry(2.7, 2, 16), 0xd9534f, 0, 2.7, 0, g);
+    add(new THREE.CylinderGeometry(0.05, 0.05, 1.4, 6), 0xb7c8e4, 0, 4.4, 0, g);
+    box(0.7, 0.4, 0.04, 0xffc233, 0.38, 4.9, 0, g);
+    obstacles.push({ x: g.position.x, z: g.position.z, r: 2.4 });
+  }
+  for (let i = 0; i < 6; i++) { // inflatable rings on the water
+    const a = i * 1.1 + 0.4, d = 2.2 + (i % 3) * 1.5;
+    const ring = add(new THREE.TorusGeometry(0.55, 0.2, 8, 18), bright[i], PX + Math.cos(a) * d, 0.16, PZ + Math.sin(a) * d, scene);
+    ring.rotation.x = Math.PI / 2;
+    bobbers.push({ m: ring, ph: i * 1.3 });
+  }
+  { // diving board off the end of the dock
+    const x = PX - POND.r + 7.9;
+    box(2.6, 0.12, 0.7, 0xffc233, x + 0.6, 0.55, PZ, scene).rotation.z = 0.08;
+    box(0.5, 0.5, 0.7, 0x6f5233, x - 0.5, 0.4, PZ, scene);
+  }
+  const adventure = { kind: 'adventure', label: 'Adventure Park', x: PX, z: PZ, r: POND.r + 5 };
   const reedPts = [];
   for (let i = 0; i < 90; i++) { const a = rnd() * 6.3; if (Math.abs(wrapAngle(a - Math.PI)) < 0.5) continue; const r = POND.r + 0.1 + rnd() * 0.7; reedPts.push({ x: POND.x + Math.cos(a) * r, z: POND.z + Math.sin(a) * r }); } // none at the dock
 
@@ -1623,6 +1709,9 @@ export function createWorld(places, opts = {}) {
     }
 
     for (const r of turbines) r.rotation.z += dt * 1.1;
+    for (const h of spinners) h.rotation.z -= dt * 0.22;
+    for (const c of cabs) c.rotation.z = -c.parent.rotation.z; // the cabins hang level as the wheel turns
+    for (const b of bobbers) b.m.position.y = 0.16 + Math.sin(time * 1.8 + b.ph) * 0.03;
     for (const d of ducks) {
       d.th += d.v * dt;
       d.g.position.set(POND.x + Math.cos(d.th) * d.r, 0.06 + Math.sin(time * 2 + d.ph) * 0.015, POND.z + Math.sin(d.th) * d.r);
@@ -1682,6 +1771,7 @@ export function createWorld(places, opts = {}) {
     scene, stops, obstacles, traffic, shapes, route,
     start: { x: 0, z: 24, h: Math.PI },
     park: { x: -28, z: 48, free: bayFree, total: 20, label: 'Car park' },
+    adventure,
     setNight: (on) => { night.on = on; },
     nightLevel: () => night.t,
     honk(P) { for (const w of walkers) if (Math.hypot(w.g.position.x - P.x, w.g.position.z - P.z) < 16) w.jump = 0.55; },

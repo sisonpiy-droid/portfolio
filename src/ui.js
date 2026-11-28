@@ -14,9 +14,9 @@ export function createUI({ site, world, actions }) {
   const menu = $('#menu'), autoSheet = $('#auto'), toastEl = $('#toast'), promptEl = $('#prompt');
   let menuOpen = false, toastTimer, currentAuto = null;
 
-  const { aboutHTML, skillsHTML, galleryHTML, contactHTML } = renderers(site);
+  const { aboutHTML, skillsHTML, galleryHTML, sideHTML, contactHTML } = renderers(site);
 
-  const placeHTML = (s) => ({ about: aboutHTML, projects: galleryHTML, skills: skillsHTML, contact: contactHTML })[s.kind]();
+  const placeHTML = (s) => ({ about: aboutHTML, projects: galleryHTML, adventure: sideHTML, skills: skillsHTML, contact: contactHTML })[s.kind]();
 
   /* ---------- progress ---------- */
   const dashHTML = () => stops.map((s) => `<i class="${found.has(s.label) ? 'f' : ''}"></i>`).join('');
