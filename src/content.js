@@ -184,32 +184,8 @@ export const projects = [
     links: [{ label: 'Live app', url: 'https://territory-desk-gamma.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/territory-desk' }],
   },
   {
-    id: 'thesis-radar',
-    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
-    title: 'ThesisRadar',
-    tagline: 'Finds early-stage startups that fit a fund’s thesis, including the quiet ones a keyword search misses.',
-    category: 'VC sourcing · AI + data',
-    period: 'Dec 2026',
-    stat: '22 API routes, 20 tests, a 3-way benchmark against keyword search',
-    problem: 'A fund’s thesis is usually a paragraph, and sourcing is keyword searches and warm intros. Technical founders who are still in stealth have little public marketing, so they score badly on the usual signals and get missed, while hyped companies get through.',
-    built: [
-      'A Thesis Studio that critiques a fund’s mandate for vague or contradictory wording before it is saved, and keeps a version history.',
-      'Pulls permitted public signals (GitHub, Hacker News Show HN, startup websites, CSV or JSON cohorts) and keeps a running profile of each startup over time.',
-      'Scores opportunity quality separately from how confident the research is, so a sparse public footprint is shown as low confidence, not as a weak company. Hyped companies are re-ranked down by a skeptic step.',
-      'A portfolio check flags conflicts with companies the fund already holds, and qualified startups can be handed to MeridianVC with feedback coming back.',
-    ],
-    role: 'Solo project, built by me with Claude Code as the coding assistant: the scoring approach, the data model, the build and the deployment (20 commits, no other contributors).',
-    stack: ['Next.js 15', 'TypeScript', 'PostgreSQL with a file-based fallback', 'GitHub and Hacker News APIs', 'Vercel'],
-    result: [
-      'Live on Vercel; the repo’s 20 unit and security tests pass.',
-      'On the project’s own 24-case benchmark, keyword search finds 20% of the right startups in its top five, a velocity score 40%, and the full approach 100%. These are my own test cases, not an independent evaluation.',
-    ],
-    caveat: 'LinkedIn, Crunchbase and PitchBook data need licensed keys and are not scraped, so discovery uses public sources only.',
-    skills: ['Scoring design', 'Next.js', 'Evaluation design', 'Data pipelines', 'Testing'],
-    links: [{ label: 'Live app', url: 'https://thesis-radar-sand.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/thesis-radar' }],
-  },
-  {
     id: 'meridian-vc',
+    featured: true,
     ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
     title: 'MeridianVC',
     tagline: 'Upload a pitch deck and the accounts, and see every number that does not match.',
@@ -235,6 +211,31 @@ export const projects = [
     images: [{ src: '/projects/meridian-vc.webp', w: 1140, h: 676, alt: 'Three mismatches found: revenue ₹42 Cr in the deck against ₹28.7 Cr in the accounts, gross margin 61% against 52%, and runway 18 months against 11, each with a question for the founder.', caption: 'The built-in example. Kesar Foods is a made-up company.' }],
     skills: ['Financial analysis', 'Diligence design', 'Next.js', 'Evaluation design', 'Testing'],
     links: [{ label: 'Live app', url: 'https://meridian-vc.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/meridian-vc' }],
+  },
+  {
+    id: 'thesis-radar',
+    ai: true, // an AI prototype: gets an AI badge, and Live when it has a live link
+    title: 'ThesisRadar',
+    tagline: 'Finds early-stage startups that fit a fund’s thesis, including the quiet ones a keyword search misses.',
+    category: 'VC sourcing · AI + data',
+    period: 'Dec 2026',
+    stat: '22 API routes, 20 tests, a 3-way benchmark against keyword search',
+    problem: 'A fund’s thesis is usually a paragraph, and sourcing is keyword searches and warm intros. Technical founders who are still in stealth have little public marketing, so they score badly on the usual signals and get missed, while hyped companies get through.',
+    built: [
+      'A Thesis Studio that critiques a fund’s mandate for vague or contradictory wording before it is saved, and keeps a version history.',
+      'Pulls permitted public signals (GitHub, Hacker News Show HN, startup websites, CSV or JSON cohorts) and keeps a running profile of each startup over time.',
+      'Scores opportunity quality separately from how confident the research is, so a sparse public footprint is shown as low confidence, not as a weak company. Hyped companies are re-ranked down by a skeptic step.',
+      'A portfolio check flags conflicts with companies the fund already holds, and qualified startups can be handed to MeridianVC with feedback coming back.',
+    ],
+    role: 'Solo project, built by me with Claude Code as the coding assistant: the scoring approach, the data model, the build and the deployment (20 commits, no other contributors).',
+    stack: ['Next.js 15', 'TypeScript', 'PostgreSQL with a file-based fallback', 'GitHub and Hacker News APIs', 'Vercel'],
+    result: [
+      'Live on Vercel; the repo’s 20 unit and security tests pass.',
+      'On the project’s own 24-case benchmark, keyword search finds 20% of the right startups in its top five, a velocity score 40%, and the full approach 100%. These are my own test cases, not an independent evaluation.',
+    ],
+    caveat: 'LinkedIn, Crunchbase and PitchBook data need licensed keys and are not scraped, so discovery uses public sources only.',
+    skills: ['Scoring design', 'Next.js', 'Evaluation design', 'Data pipelines', 'Testing'],
+    links: [{ label: 'Live app', url: 'https://thesis-radar-sand.vercel.app', primary: true }, { label: 'Code', url: 'https://github.com/sisonpiy-droid/thesis-radar' }],
   },
   {
     id: 'warroom-ai',
