@@ -14,7 +14,7 @@ export const profile = {
   email: 'sisonpiy@gmail.com',
   linkedin: 'https://www.linkedin.com/in/piyush-sisondia',
   github: 'https://github.com/sisonpiy-droid',
-  url: 'https://portfolio-piyush-mesa.vercel.app', // the site's own address: change it here when the custom domain is live
+  url: 'https://piyush-sisondia.xyz', // the site's own address: change it here when the custom domain is live
   elsewhere: ['https://piyushsisondia.cv'], // other pages about you, so search engines tie them together
   cv: '/Piyush-Sisondia-CV.pdf', // the CV button opens this PDF (public/Piyush-Sisondia-CV.pdf)
   education: [
