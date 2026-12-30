@@ -125,11 +125,36 @@ addEventListener('keydown', (e) => {
   keys.add(e.code);
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
-addEventListener('blur', () => keys.clear());
-for (const b of document.querySelectorAll('#pad button')) { // touch pad sends the same key codes
+addEventListener('blur', () => { keys.clear(); touch.steer = 0; });
+/* touch: the left thumb steers on a strip (how far it is dragged is how hard the wheel turns, and it stays held while the
+   thumb slides), the right thumb works the pedals, and the car can speed up by itself */
+const touch = { steer: 0, engaged: false, auto: true };
+try { touch.auto = JSON.parse(localStorage.getItem('portfolio:autogas')) ?? true; } catch { /* private mode: keep the default */ }
+const isTouch = matchMedia('(pointer: coarse)').matches;
+const steerEl = $('#steer'), knob = $('#steerknob'), autoBtn = $('#autogas');
+function setAuto(on) {
+  touch.auto = on;
+  document.body.classList.toggle('autogas', on);
+  autoBtn.setAttribute('aria-pressed', on);
+  autoBtn.textContent = on ? 'Auto-gas on' : 'Auto-gas off';
+  try { localStorage.setItem('portfolio:autogas', JSON.stringify(on)); } catch { /* not saved */ }
+}
+setAuto(touch.auto);
+autoBtn.addEventListener('click', () => setAuto(!touch.auto));
+let steerId = null;
+function steerFrom(e) {
+  const r = steerEl.getBoundingClientRect(), x = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2 - 30), -1, 1);
+  touch.steer = Math.abs(x) < 0.08 ? 0 : -x; // left is positive, as with the A key
+  knob.style.transform = `translateX(${x * (r.width / 2 - 36)}px)`;
+}
+function steerEnd(e) { if (e.pointerId !== steerId) return; steerId = null; touch.steer = 0; knob.style.transform = ''; }
+steerEl.addEventListener('pointerdown', (e) => { steerId = e.pointerId; steerEl.setPointerCapture(e.pointerId); touch.engaged = true; if (!driving) startDriving(); steerFrom(e); });
+steerEl.addEventListener('pointermove', (e) => { if (e.pointerId === steerId) steerFrom(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) steerEl.addEventListener(ev, steerEnd);
+for (const b of document.querySelectorAll('#pad [data-key]')) { // the pedals send the same key codes as the keyboard
   const k = b.dataset.key;
-  b.addEventListener('pointerdown', () => { if (!driving) startDriving(); keys.add(k); });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => keys.delete(k));
+  b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); touch.engaged = true; if (!driving) startDriving(); keys.add(k); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => keys.delete(k));
 }
 
 /* ---------- driving ---------- */
@@ -146,10 +171,11 @@ function autopilot() { // aim at the next waypoint, slow down for bends and for 
 }
 function drive(dt) {
   const on = driving && !ui.blocking();
-  if (auto && held('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'KeyA', 'ArrowLeft', 'KeyD', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyB')) auto = null; // any input takes over
+  if (auto && (touch.steer || held('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'KeyA', 'ArrowLeft', 'KeyD', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyB'))) auto = null; // any input takes over
   const pilot = auto && on ? autopilot() : null;
-  P.gas = pilot ? pilot.gas : on ? (held('KeyW', 'ArrowUp') ? 1 : 0) - (held('KeyS', 'ArrowDown') ? 1 : 0) : 0;
-  const steerIn = pilot ? pilot.steer : on ? (held('KeyA', 'ArrowLeft') ? 1 : 0) - (held('KeyD', 'ArrowRight') ? 1 : 0) : 0;
+  const autoGas = isTouch && touch.auto && touch.engaged; // on a phone the car speeds up by itself once you have touched a control
+  P.gas = pilot ? pilot.gas : on ? (autoGas ? (held('KeyS', 'ArrowDown') ? -1 : 1) : (held('KeyW', 'ArrowUp') ? 1 : 0) - (held('KeyS', 'ArrowDown') ? 1 : 0)) : 0;
+  const steerIn = pilot ? pilot.steer : on ? (touch.steer || (held('KeyA', 'ArrowLeft') ? 1 : 0) - (held('KeyD', 'ArrowRight') ? 1 : 0)) : 0;
   P.steer += (steerIn - P.steer) * smooth(10, dt);
 
   // boost: Shift adds thrust and a higher top speed until the tank runs dry
